@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+*.pptx
+previews/
+out/
+node_modules/
