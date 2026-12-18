@@ -112,24 +112,27 @@ def render_preview(prs: Presentation, slide_nums: list, out_dir: str, safe_botto
                             pass
                         break
                     font = ImageFont.truetype(font_path, max(10, fs)) if font_path else ImageFont.load_default()
-                    line, lines = '', []
-                    for ch in txt:
-                        if draw.textlength(line + ch, font=font) > max(20, w - 8) and line:
-                            lines.append(line)
-                            line = ch
-                        else:
-                            line += ch
-                    if line:
+                    for sub_ln in txt.split('\n'):
+                        line, lines = '', []
+                        for ch in sub_ln:
+                            if draw.textlength(line + ch, font=font) > max(20, w - 8) and line:
+                                lines.append(line)
+                                line = ch
+                            else:
+                                line += ch
                         lines.append(line)
-                    for ln in lines:
-                        lw = draw.textlength(ln, font=font)
-                        tx = x + 4
-                        if p.alignment == 2:
-                            tx = x + max(0, (w - lw) // 2)
-                        elif p.alignment == 3:
-                            tx = x + max(0, w - lw - 4)
-                        draw.text((tx, cy), ln, fill=col, font=font)
-                        cy += int(fs * 1.28)
+                        for ln in lines:
+                            if not ln:
+                                cy += int(fs * 0.8)
+                                continue
+                            lw = draw.textlength(ln, font=font)
+                            tx = x + 4
+                            if p.alignment == 2:
+                                tx = x + max(0, (w - lw) // 2)
+                            elif p.alignment == 3:
+                                tx = x + max(0, w - lw - 4)
+                            draw.text((tx, cy), ln, fill=col, font=font)
+                            cy += int(fs * 1.28)
                     cy += 6
 
         out_p = os.path.join(out_dir, f'S{snum:02d}.png')
